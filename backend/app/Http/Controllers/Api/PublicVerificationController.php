@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\AffiliationCertificate;
 use App\Models\FoodHandlerRecord;
 use App\Models\MedicalExam;
 use App\Models\TrainingCertificate;
@@ -75,6 +76,12 @@ class PublicVerificationController extends Controller
 
             if ($record) {
                 return $this->verifyRecord($record);
+            }
+
+            $affiliation = AffiliationCertificate::where('verification_code', $code)->first();
+
+            if ($affiliation) {
+                return $this->verifyAffiliation($affiliation);
             }
         }
 
@@ -174,6 +181,54 @@ class PublicVerificationController extends Controller
             'issued_at' => $record->issued_at->toIso8601String(),
             'verification_code' => $record->verification_code,
         ];
+    }
+
+    /** Respuesta del QR de la constancia de afiliacion. Misma forma que la del paquete de alimentos. */
+    private function verifyAffiliation(AffiliationCertificate $certificate): JsonResponse
+    {
+        $center = $this->center();
+
+        if ($certificate->isAnnulled()) {
+            return response()->json([
+                'valid' => false,
+                'annulled' => true,
+                'document_type' => AffiliationCertificate::TYPE,
+                'document_type_label' => AffiliationCertificate::TYPE_LABEL,
+                'message' => sprintf(
+                    'El documento No. %s fue anulado el %s por %s y no tiene validez.',
+                    $certificate->order_code,
+                    $certificate->annulled_at->translatedFormat('d \d\e F \d\e Y'),
+                    $center['name'],
+                ),
+            ], 410);
+        }
+
+        return response()->json([
+            'valid' => true,
+            'document_type' => AffiliationCertificate::TYPE,
+            'document_type_label' => AffiliationCertificate::TYPE_LABEL,
+            'legend' => sprintf(
+                '%s No. %s emitida por %s (NIT %s) el %s. Este documento es auténtico y se encuentra registrado en nuestra plataforma.',
+                AffiliationCertificate::TYPE_LABEL,
+                $certificate->order_code,
+                $center['name'],
+                $center['nit'],
+                $this->longDate($certificate->issue_date),
+            ),
+            'issuer' => [
+                'name' => $center['name'],
+                'nit' => $center['nit'],
+                'phone' => $center['phone'],
+                'email' => $center['email'],
+            ],
+            'exam' => [
+                'order_code' => $certificate->order_code,
+                'full_name' => $this->maskName($certificate->full_name),
+                'document_number' => $this->maskDocument($certificate->document_number),
+                'exam_date' => $certificate->issue_date->toDateString(),
+                'issue_date_label' => $this->longDate($certificate->issue_date),
+            ],
+        ]);
     }
 
     /** Respuesta del QR del paquete de alimentos. */

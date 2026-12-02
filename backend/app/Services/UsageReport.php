@@ -74,6 +74,7 @@ class UsageReport
         'FoodHandlerRecord' => 'Manipulación de alimentos',
         'TrainingCertificate' => 'Certificados de capacitación',
         'BillingAccount' => 'Cuentas de cobro',
+        'AffiliationCertificate' => 'Constancias de afiliación',
     ];
 
     /**

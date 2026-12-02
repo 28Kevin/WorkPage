@@ -99,3 +99,13 @@ export function downloadBillingPdf(accountId, filename = null) {
 export function openBillingPdf(accountId) {
   return openPdf(`/billing/${accountId}/pdf`)
 }
+
+// --- Constancia de afiliacion a riesgos laborales --------------------------
+
+export function downloadAffiliationPdf(id, filename = null) {
+  return downloadPdf(`/affiliations/${id}/pdf`, `constancia-afiliacion-${id}.pdf`, filename)
+}
+
+export function openAffiliationPdf(id) {
+  return openPdf(`/affiliations/${id}/pdf`)
+}

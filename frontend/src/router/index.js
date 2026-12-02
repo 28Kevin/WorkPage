@@ -115,6 +115,24 @@ const routes = [
     meta: { requiresAuth: true, title: 'Corregir certificado' },
   },
   {
+    path: '/admin/afiliaciones',
+    name: 'admin.affiliations',
+    component: () => import('@/views/AffiliationListView.vue'),
+    meta: { requiresAuth: true, title: 'Constancias de afiliación' },
+  },
+  {
+    path: '/admin/afiliaciones/nueva',
+    name: 'admin.affiliations.create',
+    component: () => import('@/views/AffiliationFormView.vue'),
+    meta: { requiresAuth: true, title: 'Nueva constancia de afiliación' },
+  },
+  {
+    path: '/admin/afiliaciones/:id/editar',
+    name: 'admin.affiliations.edit',
+    component: () => import('@/views/AffiliationFormView.vue'),
+    meta: { requiresAuth: true, title: 'Corregir constancia' },
+  },
+  {
     path: '/admin/cuentas-de-cobro',
     name: 'admin.billing',
     component: () => import('@/views/BillingListView.vue'),

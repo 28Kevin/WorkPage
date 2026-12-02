@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AffiliationCertificateController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\BillingAccountController;
 use App\Http\Controllers\Api\BillingConceptController;
@@ -134,6 +135,23 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/certificates/{certificate}', [TrainingCertificateController::class, 'update'])->name('api.certificates.update');
     Route::delete('/certificates/{certificate}', [TrainingCertificateController::class, 'destroy'])->name('api.certificates.destroy');
     Route::get('/certificates/{certificate}/pdf', [TrainingCertificateController::class, 'pdf'])->middleware('track:pdf.download,certificate')->name('api.certificates.pdf');
+
+    /*
+    |----------------------------------------------------------------------
+    | Constancias de afiliacion a riesgos laborales
+    |----------------------------------------------------------------------
+    */
+    Route::get('/affiliations/next-order-number', [AffiliationCertificateController::class, 'nextOrderNumber'])
+        ->name('api.affiliations.next-order');
+
+    Route::get('/affiliations', [AffiliationCertificateController::class, 'index'])->name('api.affiliations.index');
+    Route::post('/affiliations', [AffiliationCertificateController::class, 'store'])->name('api.affiliations.store');
+    Route::get('/affiliations/{affiliation}', [AffiliationCertificateController::class, 'show'])->name('api.affiliations.show');
+    Route::put('/affiliations/{affiliation}', [AffiliationCertificateController::class, 'update'])->name('api.affiliations.update');
+    Route::delete('/affiliations/{affiliation}', [AffiliationCertificateController::class, 'destroy'])->name('api.affiliations.destroy');
+    Route::get('/affiliations/{affiliation}/pdf', [AffiliationCertificateController::class, 'pdf'])
+        ->middleware('track:pdf.download,affiliation')
+        ->name('api.affiliations.pdf');
 
     /*
     |----------------------------------------------------------------------

@@ -26,6 +26,10 @@ const MODULES = [
     icon: 'M12 15a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM8.2 13.9 7 22l5-3 5 3-1.2-8.1',
   },
   {
+    name: 'admin.affiliations', prefix: '/admin/afiliaciones', label: 'Constancias de afiliación', group: 'Documentos',
+    icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4',
+  },
+  {
     name: 'admin.billing', prefix: '/admin/cuentas-de-cobro', label: 'Cuentas de cobro', group: 'Documentos',
     icon: 'M4 2v20l3-2 3 2 3-2 3 2 3-2 1 .7V2l-3 2-3-2-3 2-3-2-3 2zM8 8h8M8 12h8M8 16h5',
   },
